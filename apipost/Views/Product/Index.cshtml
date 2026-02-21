@@ -1,0 +1,27 @@
+﻿@model IEnumerable<apipost.Models.Product>
+
+<h2>Product List</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.Description</td>
+                <td>
+                    <a asp-controller="Product" asp-action="UpdateProduct" asp-route-id="@product.Id" class="btn-outline-secondary">Edit</a>
+                    <a asp-controller="Product" asp-action="DeleteProduct" asp-route-id="@product.Id" class="btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
